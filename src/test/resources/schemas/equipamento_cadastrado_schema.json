@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EquipamentoCadastrado",
+  "type": "object",
+  "required": ["id", "nome", "limiteEnergia"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Identificador único do equipamento"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nome do equipamento cadastrado"
+    },
+    "localizacao": {
+      "type": ["string", "null"],
+      "description": "Localização do equipamento"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status atual do equipamento"
+    },
+    "consumoWatts": {
+      "type": ["integer", "null"],
+      "description": "Consumo atual em watts"
+    },
+    "ultimoUso": {
+      "type": ["string", "null"],
+      "description": "Data e hora do último uso"
+    },
+    "limiteEnergia": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Limite de energia do equipamento"
+    },
+    "consumoExcessivo": {
+      "type": "boolean",
+      "description": "Indica se o consumo está excessivo"
+    }
+  },
+  "additionalProperties": false
+}

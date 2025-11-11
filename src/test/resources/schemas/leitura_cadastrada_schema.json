@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LeituraCadastrada",
+  "type": "object",
+  "required": ["id", "equipamentoId", "consumoWatts"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Identificador único da leitura"
+    },
+    "equipamentoId": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "ID do equipamento relacionado"
+    },
+    "equipamentoNome": {
+      "type": "string",
+      "description": "Nome do equipamento"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Data e hora da leitura"
+    },
+    "consumoWatts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Consumo registrado em watts"
+    },
+    "excedeLimite": {
+      "type": "boolean",
+      "description": "Indica se o consumo excede o limite"
+    }
+  },
+  "additionalProperties": false
+}

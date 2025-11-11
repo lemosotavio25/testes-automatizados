@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UsuarioExibicao",
+  "type": "object",
+  "required": ["usuarioId", "nome", "email"],
+  "properties": {
+    "usuarioId": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Identificador único do usuário"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Nome do usuário cadastrado"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Endereço de e-mail do usuário"
+    }
+  },
+  "additionalProperties": false
+}

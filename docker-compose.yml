@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: ecoservice-postgres
+    environment:
+      POSTGRES_DB: ecoservice
+      POSTGRES_USER: ecouser
+      POSTGRES_PASSWORD: ecopass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ecoservice_network
+
+  ecoservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/ecoservice
+      - SPRING_DATASOURCE_USERNAME=ecouser
+      - SPRING_DATASOURCE_PASSWORD=ecopass
+    depends_on:
+      - postgres
+    networks:
+      - ecoservice_network
+
+volumes:
+  postgres_data:
+
+networks:
+  ecoservice_network:
+    driver: bridge

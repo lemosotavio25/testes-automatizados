@@ -1,0 +1,232 @@
+type: collection.insomnia.rest/5.0
+name: EcoService
+meta:
+  id: wrk_9c31a61666354e57af00b6b7e869296d
+  created: 1745114010391
+  modified: 1745115367075
+collection:
+  - url: http://localhost:8080/api/usuarios
+    name: Registrar Usuário
+    meta:
+      id: req_dd68d0eb1a814ad49c0a5c34287ecc15
+      created: 1745114021752
+      modified: 1745119804372
+      isPrivate: false
+      sortKey: -1745114766379
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "nome": "Otávio",
+          "email": "otavio.conde.lemos@gmail.com",
+          "senha": "senha123"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.2
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/auth/login
+    name: Faze Login - Receber Token
+    meta:
+      id: req_ac56d24435184a3abdfb2d529caf24c1
+      created: 1745114766279
+      modified: 1745119831477
+      isPrivate: false
+      sortKey: -1745114766279
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "nome": "Otávio",
+          "email": "otavio.conde.lemos@gmail.com",
+          "senha": "senha123"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.2
+    authentication:
+      type: bearer
+      disabled: true
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/equipamentos
+    name: Get Equipamentos
+    meta:
+      id: req_7d1b46a14b3645d790738a4617119830
+      created: 1745121020226
+      modified: 1745121137109
+      isPrivate: false
+      sortKey: -1745114766179
+    method: GET
+    body:
+      mimeType: application/json
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.2
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJBUEkgRWNvU2VydmljZSIsInN1YiI6Im90YXZpby5jb25kZS5sZW1vc0BnbWFpbC5jb20iLCJleHAiOjE3NDg3MjA4Nzd9.hqxpvY3VhqZ51OQNC-2X0QG9NFcysT-h-HozQ67IRk8
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/equipamentos
+    name: Post Equipamentos
+    meta:
+      id: req_9e79e55495be4ab2993d6cc4d78dc9fa
+      created: 1745121178995
+      modified: 1745121593490
+      isPrivate: false
+      sortKey: -1745114766129
+    method: POST
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "nome": "Ar Condicionado",
+          "localizacao": "Sala 101",
+          "status": "ATIVO",
+          "consumoWatts": 1200,
+          "limiteEnergia": 1500
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.2
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJBUEkgRWNvU2VydmljZSIsInN1YiI6Im90YXZpby5jb25kZS5sZW1vc0BnbWFpbC5jb20iLCJleHAiOjE3NDg3MjA4Nzd9.hqxpvY3VhqZ51OQNC-2X0QG9NFcysT-h-HozQ67IRk8
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/leituras
+    name: Post Leituras
+    meta:
+      id: req_fcf654db2cc443ea909b0428d7b15976
+      created: 1745121602184
+      modified: 1745122165520
+      isPrivate: false
+      sortKey: -1745114766079
+    method: POST
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "equipamentoId": 1,
+          "consumoWatts": 21120,
+          "timestamp": "2025-04-19T20:40:00"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.2
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJBUEkgRWNvU2VydmljZSIsInN1YiI6Im90YXZpby5jb25kZS5sZW1vc0BnbWFpbC5jb20iLCJleHAiOjE3NDg3MjE2MjF9.mJU2iCoiWfpCzeKoC8IAWZkU025KA2QKG0MJbEfrZ2Q
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/leituras/equipamento/1
+    name: Get Leituras
+    meta:
+      id: req_5ec7d95fa481463082b3c54d024972db
+      created: 1745121709309
+      modified: 1745121733485
+      isPrivate: false
+      sortKey: -1745114766029
+    method: GET
+    body:
+      mimeType: application/json
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.2
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJBUEkgRWNvU2VydmljZSIsInN1YiI6Im90YXZpby5jb25kZS5sZW1vc0BnbWFpbC5jb20iLCJleHAiOjE3NDg3MjE2MjF9.mJU2iCoiWfpCzeKoC8IAWZkU025KA2QKG0MJbEfrZ2Q
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/alertas/equipamento/1
+    name: Get Alertas
+    meta:
+      id: req_db2b64151c824f13a5fd971433bf13f8
+      created: 1745122121519
+      modified: 1745122142458
+      isPrivate: false
+      sortKey: -1745114765979
+    method: GET
+    body:
+      mimeType: application/json
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.0.2
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJBUEkgRWNvU2VydmljZSIsInN1YiI6Im90YXZpby5jb25kZS5sZW1vc0BnbWFpbC5jb20iLCJleHAiOjE3NDg3MjE2MjF9.mJU2iCoiWfpCzeKoC8IAWZkU025KA2QKG0MJbEfrZ2Q
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_4205f33cae1161a7d0fd32e59091b3e6f3b3e12b
+    created: 1745114010394
+    modified: 1745114010394
+environments:
+  name: Base Environment
+  meta:
+    id: env_4205f33cae1161a7d0fd32e59091b3e6f3b3e12b
+    created: 1745114010393
+    modified: 1745114010393
+    isPrivate: false
